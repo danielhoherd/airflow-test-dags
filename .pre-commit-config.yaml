@@ -1,6 +1,6 @@
 ---
 exclude: '^(venv|\.vscode|neofetch)' # regex
-auto_update:
+update:
   cooldown_days: 7
 repos:
   - repo: https://github.com/pre-commit/pygrep-hooks
@@ -10,16 +10,11 @@ repos:
       - id: python-check-blanket-type-ignore
       - id: text-unicode-replacement-char
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.2
+    rev: v2.4.3
     hooks:
       - id: codespell
-  - repo: https://github.com/pre-commit/mirrors-prettier
-    rev: "v3.1.0"
-    hooks:
-      - id: prettier
-        args: ["--print-width=135"]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: "v0.15.19"
+    rev: "v0.17.4"
     hooks:
       - id: ruff-check
         args:
@@ -65,10 +60,11 @@ repos:
     rev: v1.38.0
     hooks:
       - id: yamllint
-  - repo: https://github.com/danielhoherd/pre-commit-hooks
-    rev: cd52caebd1b25fedf9dda95e4e33dcac37e146e8
+  - repo: https://gitlab.com/danielhoherd/pre-commit-hooks
+    rev: 2026.11.11+1
     hooks:
-      - id: CVE-2017-18342
+      - id: prettier
+        args: ["--print-width=135"]
       - id: remove-unicode-left-to-right-mark
       - id: remove-unicode-zero-width-non-breaking-spaces
       - id: remove-unicode-zero-width-space
